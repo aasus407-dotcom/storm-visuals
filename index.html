@@ -1,0 +1,5287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#09070f">
+<meta name="description" content="Storm Visuals — магазин цифровых визуалов">
+<title>Storm Visuals</title>
+
+<style>
+:root{
+    --bg:#07060b;
+    --bg2:#0d0a14;
+    --card:rgba(255,255,255,.055);
+    --card2:rgba(255,255,255,.035);
+    --border:rgba(255,255,255,.09);
+    --text:#fff;
+    --muted:#9892a4;
+    --muted2:#6f6878;
+    --purple:#935cff;
+    --pink:#ff5bd7;
+    --yellow:#ffd45a;
+    --green:#6ff5a1;
+    --red:#ff7f9e;
+    --shadow:0 25px 90px rgba(0,0,0,.35);
+}
+body.light{
+    --bg:#f5f2fa;
+    --bg2:#fff;
+    --card:rgba(255,255,255,.82);
+    --card2:rgba(255,255,255,.68);
+    --border:rgba(40,25,70,.1);
+    --text:#1b1525;
+    --muted:#655f70;
+    --muted2:#8f8898;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 10% 8%,rgba(139,79,255,.17),transparent 28%),
+        radial-gradient(circle at 90% 15%,rgba(255,78,201,.12),transparent 28%),
+        var(--bg);
+    transition:.3s;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    pointer-events:none;
+    opacity:.18;
+    background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+    background-size:44px 44px;
+}
+button,input,textarea,select{font:inherit}
+button{color:inherit}
+a{color:inherit}
+.container{width:min(1160px,calc(100% - 24px));margin:auto}
+
+.bg{position:fixed;inset:0;z-index:-20;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(85px);opacity:.2;animation:float 13s ease-in-out infinite}
+.orb.one{width:330px;height:330px;left:-100px;top:100px;background:#793dff}
+.orb.two{width:360px;height:360px;right:-120px;top:330px;background:#ff3fb8;animation-delay:-4s}
+.orb.three{width:280px;height:280px;left:45%;bottom:-120px;background:#466fff;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-35px) scale(1.12)}}
+
+#particles,#rain,#cursorGlow{position:fixed;pointer-events:none}
+#particles{inset:0;z-index:-5}
+#rain{inset:0;z-index:-4;display:none;overflow:hidden}
+#rain.active{display:block}
+.rain-line{
+    position:absolute;top:-100px;width:1px;height:80px;
+    background:linear-gradient(transparent,rgba(160,120,255,.45));
+    animation:rainFall linear infinite
+}
+@keyframes rainFall{
+    from{transform:translateY(-120px) rotate(12deg)}
+    to{transform:translateY(110vh) rotate(12deg)}
+}
+#cursorGlow{
+    width:180px;height:180px;z-index:-2;transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(153,95,255,.14),transparent 68%);
+}
+
+.nav{
+    position:sticky;top:0;z-index:100;padding:12px 0;
+    background:rgba(7,6,11,.64);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border)
+}
+body.light .nav{background:rgba(255,255,255,.74)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;font-weight:900}
+.logo{width:40px;height:40px;filter:drop-shadow(0 0 15px rgba(145,88,255,.35))}
+.brand-name{
+    background:linear-gradient(90deg,#fff,#cdbbff,#ff70dc);
+    -webkit-background-clip:text;background-clip:text;color:transparent
+}
+body.light .brand-name{
+    background:linear-gradient(90deg,#3a2860,#8250e7,#d546cb);
+    -webkit-background-clip:text;background-clip:text
+}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.nav-links a,.nav-button{
+    border:0;background:transparent;color:var(--muted);
+    text-decoration:none;padding:9px 11px;border-radius:11px;cursor:pointer;transition:.2s
+}
+.nav-links a:hover,.nav-button:hover{color:var(--text);background:var(--card)}
+.cart-mini{display:flex;align-items:center;gap:6px}
+.count{
+    min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;
+    padding:0 6px;border-radius:999px;background:linear-gradient(135deg,var(--purple),var(--pink));
+    color:#fff;font-size:11px;font-weight:900
+}
+.notify-button{position:relative}
+.notify-badge{
+    position:absolute;right:2px;top:2px;min-width:17px;height:17px;
+    display:flex;align-items:center;justify-content:center;border-radius:999px;
+    background:var(--pink);color:#fff;font-size:9px;font-weight:900;
+}
+
+.hero{padding:80px 0 55px;text-align:center}
+.live{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;color:#b9ffcb;font-size:12px;font-weight:900}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:pulseDot 1.5s infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.5}}
+.badge{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--border);
+    border-radius:999px;background:var(--card2);color:#cdbbff;font-size:11px;font-weight:900;letter-spacing:1px
+}
+.hero h1{
+    max-width:980px;margin:24px auto 17px;font-size:clamp(48px,8vw,92px);line-height:.93;letter-spacing:-3px;
+    background:linear-gradient(90deg,#fff,#cbb7ff,#ff6fda);-webkit-background-clip:text;background-clip:text;color:transparent
+}
+body.light .hero h1{background:linear-gradient(90deg,#2c2040,#7849d8,#d72bbf);-webkit-background-clip:text;background-clip:text}
+.hero p{max-width:720px;margin:auto;color:var(--muted);font-size:18px;line-height:1.65}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{
+    min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:0 20px;border:1px solid transparent;border-radius:13px;text-decoration:none;font-weight:900;cursor:pointer;transition:.22s
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#8956ff,#da4fd8);box-shadow:0 15px 38px rgba(142,79,255,.20)}
+.btn-secondary{color:var(--text);background:var(--card);border-color:var(--border)}
+.btn-danger{color:#fff;background:linear-gradient(135deg,#d9497c,#9a4fff)}
+
+.section{padding:60px 0}
+.section-head{margin-bottom:26px}
+.section-title{font-size:36px;font-weight:900;letter-spacing:-1px}
+.section-sub{margin-top:7px;color:var(--muted)}
+
+.announcement{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 26px;
+    border:1px solid rgba(171,126,255,.22);border-radius:22px;
+    background:linear-gradient(100deg,rgba(145,90,255,.14),rgba(255,84,209,.07));
+}
+.announcement-label{color:#c8a9ff;font-size:11px;font-weight:900;letter-spacing:1px}
+.announcement h3{margin-top:5px;font-size:28px}
+.announcement p{margin-top:6px;color:var(--muted);line-height:1.5}
+
+.sale{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.sale-box{
+    padding:27px;border:1px solid var(--border);border-radius:22px;
+    background:linear-gradient(135deg,rgba(145,90,255,.10),rgba(255,76,198,.06));box-shadow:var(--shadow)
+}
+.sale-box h3{font-size:25px;margin-bottom:8px}
+.sale-box p{color:var(--muted);line-height:1.6}
+.timer{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.time{min-width:67px;padding:12px 8px;border:1px solid var(--border);border-radius:13px;background:var(--card);text-align:center}
+.time strong{display:block;font-size:25px}.time span{color:var(--muted);font-size:10px}
+
+.store-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:230px;position:relative}
+.search::before{content:"🔎";position:absolute;left:14px;top:12px}
+.search input{
+    width:100%;height:48px;padding:0 16px 0 43px;border:1px solid var(--border);
+    border-radius:13px;background:var(--card2);color:var(--text);outline:none
+}
+.search input::placeholder{color:var(--muted2)}
+.store-filter{display:flex;gap:6px;flex-wrap:wrap}
+.filter{padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:var(--card2);color:var(--muted);cursor:pointer}
+.filter.active{color:#fff;border-color:rgba(170,120,255,.28);background:rgba(145,90,255,.15)}
+
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.product{
+    position:relative;overflow:hidden;padding:27px;border:1px solid var(--border);
+    border-radius:24px;background:var(--card);transition:.3s
+}
+.product:hover{transform:translateY(-7px);border-color:rgba(174,122,255,.34);box-shadow:var(--shadow)}
+.product-top{display:flex;justify-content:space-between;align-items:flex-start}
+.product-icon{
+    width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:16px;
+    background:rgba(145,88,255,.12);border:1px solid rgba(174,125,255,.16);font-size:24px
+}
+.tag{
+    padding:7px 10px;border-radius:999px;background:rgba(145,88,255,.12);
+    border:1px solid rgba(175,130,255,.15);color:#ddd0ff;font-size:10px;font-weight:900
+}
+.product-fav{
+    position:absolute;right:26px;top:27px;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--border);background:rgba(8,7,12,.45);cursor:pointer;font-size:20px;z-index:5
+}
+.product-fav.active{color:#ff67b7;background:rgba(255,79,180,.10)}
+.preview-gallery{
+    position:relative;height:190px;overflow:hidden;margin-top:18px;border-radius:18px;
+    border:1px solid rgba(255,255,255,.07);
+    background:linear-gradient(135deg,rgba(128,70,255,.23),rgba(255,79,203,.11),rgba(48,69,130,.20));
+    cursor:pointer
+}
+.preview-slide{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:.5s
+}
+.preview-slide.active{opacity:1}
+.preview-slide::before{
+    content:"";position:absolute;width:210px;height:210px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.11),transparent 66%);animation:previewPulse 4s ease-in-out infinite
+}
+@keyframes previewPulse{0%,100%{transform:scale(.86)}50%{transform:scale(1.14)}}
+.preview-text{
+    position:relative;z-index:2;text-align:center;font-size:31px;font-weight:900;line-height:1;
+    background:linear-gradient(90deg,#fff,#c49eff,#ff65d7);-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.preview-dots{position:absolute;z-index:4;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:5px}
+.preview-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.preview-dot.active{background:#fff}
+.product h3{margin-top:20px;font-size:29px}
+.product-desc{margin-top:8px;min-height:50px;color:var(--muted);line-height:1.6}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px}
+.product-actions{display:flex;gap:8px}
+.price{font-size:33px;font-weight:900}.price small{color:var(--muted2);font-size:12px}
+
+.collection{
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:28px;
+    border:1px solid rgba(171,126,255,.22);border-radius:24px;
+    background:linear-gradient(135deg,rgba(144,88,255,.11),rgba(255,84,209,.06))
+}
+.collection-label{color:#c8a9ff;font-size:11px;font-weight:900;letter-spacing:1px}
+.collection h3{margin-top:6px;font-size:28px}
+.collection p{margin-top:7px;color:var(--muted);line-height:1.6}
+.collection-items{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.collection-chip{padding:8px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--muted);font-size:12px}
+.collection-price{font-size:32px;font-weight:900}
+
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature-card{padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--card2)}
+.feature-icon{font-size:25px;margin-bottom:12px}.feature-card h3{margin-bottom:6px}.feature-card p{color:var(--muted);font-size:13px;line-height:1.6}
+
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.news-card{padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--card2)}
+.news-date{color:#9e80ff;font-size:11px;font-weight:900;letter-spacing:.8px;margin-bottom:8px}
+.news-card h3{margin-bottom:8px}.news-card p{color:var(--muted);line-height:1.6;font-size:14px}
+
+.review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+.rating-summary{display:flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid var(--border);border-radius:16px;background:var(--card2)}
+.rating-summary strong{font-size:27px}.rating-stars{color:var(--yellow);letter-spacing:2px}
+.rating-bars{max-width:720px;margin:0 auto 30px;padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--card2)}
+.rating-bar{display:grid;grid-template-columns:35px 1fr 45px;align-items:center;gap:9px;margin:10px 0}
+.rating-track{height:7px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.06)}
+.rating-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cff,#ff5bd7)}
+.review-form{max-width:720px;margin:0 auto 25px;padding:24px;border:1px solid var(--border);border-radius:22px;background:var(--card)}
+.review-form h3{margin-bottom:17px;font-size:23px}
+.form-input,.form-textarea,.form-select{
+    width:100%;border:1px solid var(--border);border-radius:13px;background:var(--card2);
+    color:var(--text);outline:none;padding:13px 14px
+}
+.form-input{height:48px}.form-textarea{min-height:120px;margin-top:10px;resize:vertical}
+.rating-label{margin:14px 0 7px;color:var(--muted);font-size:13px}
+.stars-picker{display:flex;gap:5px}.stars-picker button{
+    width:37px;height:37px;border:0;border-radius:9px;background:var(--card2);color:#55515f;cursor:pointer;font-size:22px
+}
+.stars-picker button.active{color:var(--yellow)}
+.review-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.review-card{padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--card2)}
+.review-card p{margin-top:11px;color:var(--muted);line-height:1.65;word-break:break-word}
+.review-user{display:flex;align-items:center;gap:10px;margin-top:17px}
+.avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex:0 0 38px;border-radius:50%;background:linear-gradient(135deg,#8d59ff,#df55d2);color:#fff;font-weight:900}
+.pending-badge{display:inline-block;margin-top:9px;padding:5px 8px;border-radius:999px;background:rgba(255,190,80,.08);border:1px solid rgba(255,190,80,.15);color:#e4bd75;font-size:10px;font-weight:900}
+
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq-item{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--card2)}
+.faq-question{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;
+    padding:18px 20px;border:0;background:transparent;color:var(--text);font-weight:900;text-align:left;cursor:pointer
+}
+.faq-plus{color:#aa7eff;font-size:23px;transition:.2s}
+.faq-item.active .faq-plus{transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;padding:0 20px;color:var(--muted);line-height:1.65;transition:.28s}
+.faq-item.active .faq-answer{max-height:220px;padding:0 20px 18px}
+
+.status-box{max-width:700px;margin:auto;padding:25px;border:1px solid var(--border);border-radius:22px;background:var(--card)}
+.status-row{display:flex;gap:10px}.status-row input{
+    flex:1;min-width:0;height:49px;padding:0 14px;border:1px solid var(--border);
+    border-radius:13px;background:var(--card2);color:var(--text);outline:none
+}
+.status-result{display:none;margin-top:15px;padding:15px;border:1px solid var(--border);border-radius:13px;color:var(--muted)}
+.status-result.show{display:block}.status-ok{color:var(--green)}.status-error{color:var(--red)}
+
+.system-status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.system-card{padding:18px;border:1px solid var(--border);border-radius:17px;background:var(--card2)}
+.system-card strong{display:flex;justify-content:space-between;gap:10px}.system-online{color:var(--green)}
+
+.vip{padding:30px;border:1px solid rgba(171,126,255,.22);border-radius:24px;background:linear-gradient(135deg,rgba(144,88,255,.11),rgba(255,84,209,.06))}
+.vip h3{font-size:27px;margin-bottom:8px}.vip p{color:var(--muted);line-height:1.65}
+.support{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.support-card{padding:26px;border:1px solid var(--border);border-radius:22px;background:var(--card)}
+.support-card h3{font-size:24px;margin-bottom:9px}.support-card p{color:var(--muted);line-height:1.65}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{padding:27px;border:1px solid var(--border);border-radius:22px;background:var(--card2)}
+.panel h3{font-size:24px;margin-bottom:11px}.panel p{color:var(--muted);line-height:1.75}
+.contact{display:flex;flex-direction:column;gap:10px;margin-top:17px}.contact a,.contact button{
+    padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--card2);
+    color:var(--text);text-decoration:none;text-align:left;cursor:pointer
+}
+.footer{margin-top:55px;padding:40px 0 85px;border-top:1px solid var(--border);color:var(--muted2);text-align:center}
+
+/* Overlay + drawer */
+.overlay{
+    position:fixed;inset:0;z-index:300;display:none;background:rgba(0,0,0,.63);backdrop-filter:blur(9px)
+}
+.overlay.show{display:block}
+.drawer{
+    position:absolute;top:0;right:0;width:min(470px,100%);height:100%;padding:24px;overflow:auto;
+    background:var(--bg2);border-left:1px solid var(--border);box-shadow:-25px 0 90px rgba(0,0,0,.38)
+}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.drawer-head h3{font-size:26px}.close{width:38px;height:38px;border:0;border-radius:11px;background:var(--card);cursor:pointer;font-size:21px}
+
+/* cart */
+.cart-empty{padding:40px 10px;color:var(--muted2);text-align:center}
+.cart-items{display:flex;flex-direction:column;gap:10px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--card2)}
+.cart-main{min-width:0}.cart-name{font-weight:900}.cart-price{margin-top:4px;color:var(--muted);font-size:13px}
+.qty{display:flex;align-items:center;gap:7px;margin-top:9px}.qty button{
+    width:28px;height:28px;border:1px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer
+}.qty span{min-width:20px;text-align:center;font-weight:900}
+.remove{width:32px;height:32px;border:0;border-radius:9px;background:rgba(255,70,170,.08);color:#ff9ccc;cursor:pointer}
+.cart-bottom{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.summary-row{display:flex;justify-content:space-between;gap:10px;margin:8px 0}.total{font-size:20px;font-weight:900}
+.discount-row{color:#91f2ad;font-size:13px}.promo-row{display:flex;gap:8px;margin:14px 0}
+.promo-row input{flex:1;height:44px;padding:0 12px;border:1px solid var(--border);border-radius:11px;background:var(--card2);color:var(--text);outline:none}
+
+/* profile */
+.profile-main{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--card2)}
+.profile-avatar{width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(135deg,#8d59ff,#df55d2);color:#fff;font-size:28px;font-weight:900}
+.profile-name{font-size:22px;font-weight:900}.profile-status{margin-top:4px;color:var(--muted);font-size:13px}
+.profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.stat-box{padding:14px 8px;text-align:center;border:1px solid var(--border);border-radius:13px;background:var(--card2)}
+.stat-box strong{display:block;font-size:22px}.stat-box span{font-size:11px;color:var(--muted)}
+.history{margin-top:22px}.history-title{font-size:20px;font-weight:900;margin-bottom:11px}
+.history-card{padding:15px;margin-bottom:10px;border:1px solid var(--border);border-radius:15px;background:var(--card2)}
+.history-top{display:flex;justify-content:space-between;gap:10px}.history-products{margin-top:6px;color:var(--muted);font-size:13px}
+.history-status{margin-top:8px;color:var(--green);font-size:12px;font-weight:900}
+
+/* notifications */
+.notification-list{display:flex;flex-direction:column;gap:9px}
+.notification-card{padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--card2)}
+.notification-card strong{display:block}.notification-card span{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.68);backdrop-filter:blur(10px)}
+.modal.show{display:flex}
+.modal-box{width:min(700px,100%);max-height:90vh;overflow:auto;padding:28px;border:1px solid var(--border);border-radius:23px;background:var(--bg2);box-shadow:0 35px 100px rgba(0,0,0,.55)}
+.modal-box h3{font-size:27px;margin-bottom:10px}.modal-box p{color:var(--muted);line-height:1.65}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.feature{padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--card2)}
+.feature strong{display:block;margin-bottom:4px}.feature span{color:var(--muted);font-size:13px}
+.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions .btn{flex:1}
+
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.checkout-card{padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--card2)}
+.checkout-products{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.checkout-product{display:flex;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--border);border-radius:12px}
+.checkout-total{margin-top:15px;padding-top:14px;border-top:1px solid var(--border);font-size:21px;font-weight:900}
+.checkout-label{margin-top:12px;color:var(--muted);font-size:12px}.checkout-card .form-textarea{min-height:115px}
+.order-copy{margin-top:14px;padding:14px;white-space:pre-line;border:1px dashed rgba(171,126,255,.3);border-radius:13px;background:var(--card2);color:var(--muted);font-size:13px;line-height:1.6}
+
+/* fullscreen preview */
+.full-preview{width:min(1050px,96vw);padding:0;background:transparent;border:0;box-shadow:none}
+.preview-stage{
+    position:relative;height:min(74vh,680px);overflow:hidden;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,.11);border-radius:26px;
+    background:
+      radial-gradient(circle at 25% 35%,rgba(130,73,255,.22),transparent 35%),
+      radial-gradient(circle at 75% 65%,rgba(255,77,206,.15),transparent 35%),
+      #0b0911
+}
+.preview-full-text{
+    font-size:clamp(45px,8vw,100px);font-weight:900;line-height:.9;text-align:center;
+    background:linear-gradient(90deg,#fff,#c49eff,#ff65d7);-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.preview-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.12);background:rgba(7,6,11,.65);color:#fff;font-size:26px;cursor:pointer
+}
+.preview-arrow.left{left:16px}.preview-arrow.right{right:16px}
+.preview-close{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(7,6,11,.65);color:#fff;cursor:pointer;font-size:22px}
+
+/* settings */
+.settings-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:13px;background:var(--card2)}
+.switch{width:47px;height:26px;border:0;border-radius:999px;background:#3a3448;position:relative;cursor:pointer}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:linear-gradient(90deg,#8b5cff,#ff5bd7)}.switch.on::after{left:24px}
+.language-row{display:flex;gap:5px}.language-btn{padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card2);color:var(--muted);cursor:pointer}
+.language-btn.active{color:#fff;background:rgba(145,90,255,.16)}
+
+/* loader */
+.loader{
+    position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;
+    background:#07060b;transition:.5s
+}
+.loader.hide{opacity:0;pointer-events:none}
+.loader-title{
+    font-size:34px;font-weight:900;background:linear-gradient(90deg,#fff,#cdbbff,#ff70dc);
+    -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.loader-track{width:min(360px,80vw);height:8px;margin-top:18px;overflow:hidden;border-radius:999px;background:#21192e}
+.loader-fill{width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cff,#ff5bd7);transition:.15s}
+.loader-label{margin-top:10px;color:#9f96ab;font-size:12px}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+.mobile-menu{
+    display:none;position:fixed;left:9px;right:9px;bottom:9px;z-index:250;padding:7px;
+    border:1px solid var(--border);border-radius:18px;background:rgba(12,10,17,.84);backdrop-filter:blur(18px)
+}
+body.light .mobile-menu{background:rgba(255,255,255,.86)}
+.mobile-menu a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;color:var(--muted);text-decoration:none;font-size:11px}
+.toast{
+    position:fixed;left:50%;bottom:25px;z-index:600;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    padding:13px 17px;border:1px solid rgba(255,255,255,.11);border-radius:13px;
+    background:rgba(14,12,20,.90);backdrop-filter:blur(14px);box-shadow:0 15px 50px rgba(0,0,0,.3);transition:.3s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1000px){
+    .features{grid-template-columns:repeat(2,1fr)}
+    .review-list{grid-template-columns:1fr 1fr}
+    .news{grid-template-columns:1fr 1fr}
+}
+@media(max-width:850px){
+    .sale,.support{grid-template-columns:1fr}
+    .announcement,.collection{grid-template-columns:1fr}
+    .announcement{flex-direction:column;align-items:flex-start}
+    .system-status{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+    body{padding-bottom:78px}
+    .nav-inner{flex-direction:column}
+    .products,.info-grid,.checkout-grid{grid-template-columns:1fr}
+    .hero{padding-top:55px}
+    .features,.review-list,.news{grid-template-columns:1fr}
+    .product-bottom{align-items:stretch;flex-direction:column}
+    .product-actions{width:100%}
+    .product-actions .btn{flex:1}
+    .status-row{flex-direction:column}
+    .mobile-menu{display:flex}
+    .modal-grid{grid-template-columns:1fr}
+    .modal-actions{flex-direction:column}
+    .profile-main{grid-template-columns:1fr;text-align:center}
+    .profile-avatar{margin:auto}
+    .profile-stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+    .container{width:calc(100% - 18px)}
+    .hero h1{font-size:47px}
+    .hero p{font-size:16px}
+    .nav-links a,.nav-button{padding:8px 7px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-title">STORM VISUALS</div>
+    <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+    <div class="loader-label" id="loaderLabel">LOADING... 0%</div>
+</div>
+
+<div class="bg">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+</div>
+
+<canvas id="particles"></canvas>
+<div id="rain"></div>
+<div id="cursorGlow"></div>
+
+<nav class="nav">
+    <div class="container nav-inner">
+        <a href="#" class="brand">
+            <svg class="logo" viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0" x2="1">
+                        <stop offset="0%" stop-color="#8b5cff"/>
+                        <stop offset="100%" stop-color="#ff55d6"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#logoGradient)" d="M50 5L92 28V72L50 95L8 72V28Z"/>
+                <text x="50" y="62" text-anchor="middle" fill="white" font-size="34" font-family="Arial" font-weight="900">SV</text>
+            </svg>
+            <span class="brand-name">Storm Visuals</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#shop" data-i18n="shop">Магазин</a>
+            <a href="#favorites" data-i18n="favorites">❤️ Избранное</a>
+            <a href="#reviews" data-i18n="reviews">⭐ Отзывы</a>
+            <a href="#status" data-i18n="status">Статус</a>
+            <a href="#support" data-i18n="support">Поддержка</a>
+
+            <button class="nav-button" onclick="openProfile()" title="Личный кабинет">👤</button>
+
+            <button class="nav-button notify-button" onclick="openNotifications()" title="Уведомления">
+                🔔
+                <span class="notify-badge" id="notifyBadge">0</span>
+            </button>
+
+            <button class="nav-button" onclick="openSettings()" title="Настройки эффектов">⚙️</button>
+            <button class="nav-button" onclick="toggleTheme()">🌓</button>
+            <button class="nav-button" onclick="toggleRain()">🌧️</button>
+
+            <button class="nav-button" onclick="toggleSound()" id="soundButton">🔇</button>
+
+            <button class="nav-button cart-mini" onclick="openCart()">
+                🛒
+                <span class="count" id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+
+<header class="hero reveal">
+    <div class="container">
+
+        <div class="live">
+            <span class="live-dot"></span>
+            <span data-i18n="online">STORM VISUALS ONLINE</span>
+        </div>
+
+        <div class="badge">DIGITAL VISUALS STORE</div>
+
+        <h1 data-i18n="heroTitle">
+            Visuals made different.
+        </h1>
+
+        <p data-i18n="heroDesc">
+            Pulse Visuals и Really Visuals в одном магазине.
+            Выбирай, добавляй в корзину и оформляй заказ.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#shop" class="btn btn-primary">🛍 <span data-i18n="openStore">Открыть магазин</span></a>
+            <a href="#reviews" class="btn btn-secondary">⭐ <span data-i18n="readReviews">Читать отзывы</span></a>
+        </div>
+    </div>
+</header>
+
+
+<section class="section reveal">
+    <div class="container">
+        <div class="announcement">
+            <div>
+                <div class="announcement-label">⚡ NEW DROP</div>
+                <h3>Новый визуал уже доступен</h3>
+                <p>Открой магазин и посмотри новые релизы Storm Visuals.</p>
+            </div>
+            <a href="#shop" class="btn btn-primary">Смотреть</a>
+        </div>
+    </div>
+</section>
+
+
+<section class="section reveal">
+    <div class="container">
+        <div class="sale">
+            <div class="sale-box">
+                <h3>🔥 Спецпредложение</h3>
+                <p>Следи за новостями и промокодами в Telegram.</p>
+
+                <div class="timer">
+                    <div class="time"><strong id="days">00</strong><span>ДНЕЙ</span></div>
+                    <div class="time"><strong id="hours">00</strong><span>ЧАСОВ</span></div>
+                    <div class="time"><strong id="minutes">00</strong><span>МИНУТ</span></div>
+                    <div class="time"><strong id="seconds">00</strong><span>СЕКУНД</span></div>
+                </div>
+            </div>
+
+            <div class="sale-box">
+                <h3>🎁 Промокоды</h3>
+                <p>Промокоды можно узнать у меня в Telegram.</p>
+
+                <a href="https://t.me/Herohanter"
+                   target="_blank"
+                   rel="noopener"
+                   class="btn btn-primary"
+                   style="margin-top:18px;">
+                    Узнать промокод
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section reveal" id="shop">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">Магазин</div>
+            <div class="section-sub">Выбери свой визуал</div>
+        </div>
+
+        <div class="store-tools">
+            <div class="search">
+                <input id="searchInput"
+                       type="text"
+                       placeholder="Найти визуал..."
+                       oninput="filterProducts()">
+            </div>
+
+            <div class="store-filter">
+                <button class="filter active" onclick="setProductFilter('all',this)">Все</button>
+                <button class="filter" onclick="setProductFilter('popular',this)">Популярные</button>
+                <button class="filter" onclick="setProductFilter('new',this)">Новинки</button>
+            </div>
+        </div>
+
+        <div class="products" id="products">
+
+            <article class="product" data-name="pulse visuals" data-tag="popular" data-id="pulse">
+                <button class="product-fav" data-fav-id="pulse" onclick="toggleFavorite('pulse',this)">♡</button>
+
+                <div class="product-top">
+                    <div class="product-icon">⚡</div>
+                    <div class="tag">POPULAR</div>
+                </div>
+
+                <div class="preview-gallery" onclick="openPreview('pulse')">
+                    <div class="preview-slide active">
+                        <div class="preview-text">PULSE<br>VISUALS</div>
+                    </div>
+                    <div class="preview-slide">
+                        <div class="preview-text">PULSE<br>NEON</div>
+                    </div>
+                    <div class="preview-slide">
+                        <div class="preview-text">PULSE<br>STYLE</div>
+                    </div>
+
+                    <div class="preview-dots">
+                        <span class="preview-dot active"></span>
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                    </div>
+                </div>
+
+                <h3>Pulse Visuals</h3>
+
+                <p class="product-desc">
+                    Неоновый визуал с современным стилем и эффектным оформлением.
+                </p>
+
+                <div class="product-bottom">
+                    <div class="price">
+                        40 грн
+                        <small>/ пакет</small>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-secondary"
+                                onclick="showProduct(
+                                    'Pulse Visuals',
+                                    40,
+                                    'Неоновый визуал с современным стилем и эффектным оформлением.',
+                                    'pulse'
+                                )">
+                            Подробнее
+                        </button>
+
+                        <button class="btn btn-primary"
+                                onclick="addToCart('Pulse Visuals',40)">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+
+            <article class="product" data-name="really visuals" data-tag="new" data-id="really">
+                <button class="product-fav" data-fav-id="really" onclick="toggleFavorite('really',this)">♡</button>
+
+                <div class="product-top">
+                    <div class="product-icon">◆</div>
+                    <div class="tag">NEW</div>
+                </div>
+
+                <div class="preview-gallery" onclick="openPreview('really')">
+                    <div class="preview-slide active">
+                        <div class="preview-text">REALLY<br>VISUALS</div>
+                    </div>
+                    <div class="preview-slide">
+                        <div class="preview-text">REALLY<br>COLOR</div>
+                    </div>
+                    <div class="preview-slide">
+                        <div class="preview-text">REALLY<br>STYLE</div>
+                    </div>
+
+                    <div class="preview-dots">
+                        <span class="preview-dot active"></span>
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                    </div>
+                </div>
+
+                <h3>Really Visuals</h3>
+
+                <p class="product-desc">
+                    Фиолетово-розовый визуальный стиль с современным дизайном.
+                </p>
+
+                <div class="product-bottom">
+                    <div class="price">
+                        20 грн
+                        <small>/ пакет</small>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-secondary"
+                                onclick="showProduct(
+                                    'Really Visuals',
+                                    20,
+                                    'Фиолетово-розовый визуальный стиль с современным дизайном.',
+                                    'really'
+                                )">
+                            Подробнее
+                        </button>
+
+                        <button class="btn btn-primary"
+                                onclick="addToCart('Really Visuals',20)">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="section reveal">
+    <div class="container">
+        <div class="collection">
+
+            <div>
+                <div class="collection-label">⚡ STORM COLLECTION</div>
+                <h3>Коллекция месяца</h3>
+                <p>Pulse Visuals + Really Visuals — 2 визуала за 60 грн.</p>
+
+                <div class="collection-items">
+                    <div class="collection-chip">Pulse Visuals</div>
+                    <div class="collection-chip">Really Visuals</div>
+                    <div class="collection-chip">2 визуала</div>
+                </div>
+            </div>
+
+            <div>
+                <div class="collection-price">60 грн</div>
+
+                <button class="btn btn-primary"
+                        onclick="addCollection()"
+                        style="margin-top:10px;">
+                    Добавить
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="section reveal" id="favorites">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">❤️ Избранное</div>
+            <div class="section-sub">Твои сохранённые визуалы</div>
+        </div>
+
+        <div class="products" id="favoritesList"></div>
+
+    </div>
+</section>
+
+
+<section class="section reveal">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">Почему Storm Visuals?</div>
+        </div>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Быстро</h3>
+                <p>Удобное оформление заказа.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Стильно</h3>
+                <p>Современный дизайн и визуальные эффекты.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Поддержка</h3>
+                <p>Telegram и Discord для связи.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Промокоды</h3>
+                <p>Скидочные коды доступны через Telegram.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section reveal">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">📰 Новости</div>
+            <div class="section-sub">Последние обновления магазина</div>
+        </div>
+
+        <div class="news">
+
+            <article class="news-card">
+                <div class="news-date">28.08.2026</div>
+                <h3>Новый магазин</h3>
+                <p>Обновлена витрина Storm Visuals.</p>
+            </article>
+
+            <article class="news-card">
+                <div class="news-date">UPDATE</div>
+                <h3>Новые эффекты</h3>
+                <p>Добавлены частицы, rain, glow и дополнительные настройки.</p>
+            </article>
+
+            <article class="news-card">
+                <div class="news-date">SOON</div>
+                <h3>Новое поступление</h3>
+                <p>Следи за Telegram для новых релизов.</p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section reveal" id="reviews">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">⭐ Отзывы</div>
+            <div class="section-sub">Оцени магазин и оставь отзыв</div>
+        </div>
+
+        <div class="review-toolbar">
+
+            <div class="rating-summary">
+                <strong id="averageRating">0.0</strong>
+
+                <div>
+                    <div class="rating-stars">★★★★★</div>
+
+                    <small id="reviewCount" style="color:var(--muted)">
+                        0 отзывов
+                    </small>
+                </div>
+            </div>
+
+            <div class="store-filter">
+                <button class="filter active" onclick="setReviewFilter('all',this)">Все</button>
+                <button class="filter" onclick="setReviewFilter('5',this)">5★</button>
+                <button class="filter" onclick="setReviewFilter('4',this)">4★</button>
+                <button class="filter" onclick="setReviewFilter('3',this)">3★</button>
+            </div>
+
+        </div>
+
+
+        <div class="rating-bars">
+
+            <div class="rating-bar">
+                <span>5★</span>
+
+                <div class="rating-track">
+                    <div class="rating-fill" id="bar5" style="width:0%"></div>
+                </div>
+
+                <span id="count5">0</span>
+            </div>
+
+            <div class="rating-bar">
+                <span>4★</span>
+
+                <div class="rating-track">
+                    <div class="rating-fill" id="bar4" style="width:0%"></div>
+                </div>
+
+                <span id="count4">0</span>
+            </div>
+
+            <div class="rating-bar">
+                <span>3★</span>
+
+                <div class="rating-track">
+                    <div class="rating-fill" id="bar3" style="width:0%"></div>
+                </div>
+
+                <span id="count3">0</span>
+            </div>
+
+        </div>
+
+
+        <div class="review-form">
+
+            <h3>Оставить отзыв</h3>
+
+            <input
+                id="reviewName"
+                class="form-input"
+                maxlength="30"
+                type="text"
+                placeholder="Твоё имя">
+
+            <div class="rating-label">
+                Твоя оценка
+            </div>
+
+            <div class="stars-picker" id="starsPicker">
+
+                <button type="button" data-rating="1">★</button>
+                <button type="button" data-rating="2">★</button>
+                <button type="button" data-rating="3">★</button>
+                <button type="button" data-rating="4">★</button>
+                <button type="button" data-rating="5">★</button>
+
+            </div>
+
+            <textarea
+                id="reviewText"
+                class="form-textarea"
+                maxlength="300"
+                placeholder="Напиши свой отзыв...">
+            </textarea>
+
+            <button
+                class="btn btn-primary"
+                onclick="addReview()"
+                style="margin-top:12px;">
+                Опубликовать отзыв
+            </button>
+
+            <div style="margin-top:9px;color:var(--muted2);font-size:11px">
+                Новые отзывы сначала отправляются на проверку.
+            </div>
+
+        </div>
+
+
+        <div class="review-list" id="reviewList"></div>
+
+    </div>
+</section>
+
+
+<section class="section reveal" id="faq">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">FAQ</div>
+            <div class="section-sub">Часто задаваемые вопросы</div>
+        </div>
+
+        <div class="faq">
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Как купить визуал?
+                    <span class="faq-plus">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Добавь нужный визуал в корзину и нажми «Оформить заказ».
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Сколько стоит Pulse Visuals?
+                    <span class="faq-plus">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Pulse Visuals стоит 40 грн.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Сколько стоит Really Visuals?
+                    <span class="faq-plus">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Really Visuals стоит 20 грн.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Где узнать промокоды?
+                    <span class="faq-plus">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Промокоды можно узнать у меня в Telegram: @Herohanter.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Где получить поддержку?
+                    <span class="faq-plus">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Telegram: @Herohanter<br>
+                    Discord: fluger_228
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section reveal" id="status">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">🔎 Проверка заказа</div>
+            <div class="section-sub">Введи номер заказа</div>
+        </div>
+
+        <div class="status-box">
+
+            <div class="status-row">
+
+                <input
+                    id="orderCode"
+                    maxlength="20"
+                    type="text"
+                    placeholder="Например SV4821">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="checkOrder()">
+                    Проверить
+                </button>
+
+            </div>
+
+            <div
+                class="status-result"
+                id="statusResult">
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section reveal">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">🟢 Статус магазина</div>
+            <div class="section-sub">Состояние систем</div>
+        </div>
+
+        <div class="system-status">
+
+            <div class="system-card">
+                <strong>
+                    Магазин
+                    <span class="system-online">ONLINE</span>
+                </strong>
+            </div>
+
+            <div class="system-card">
+                <strong>
+                    Заказы
+                    <span class="system-online">ONLINE</span>
+                </strong>
+            </div>
+
+            <div class="system-card">
+                <strong>
+                    Поддержка
+                    <span class="system-online">ONLINE</span>
+                </strong>
+            </div>
+
+            <div class="system-card">
+                <strong>
+                    Отзывы
+                    <span class="system-online">ONLINE</span>
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section reveal">
+    <div class="container">
+
+        <div class="vip">
+
+            <h3>👑 Storm VIP</h3>
+
+            <p>
+                Получай новости, новые релизы и промокоды через Telegram.
+            </p>
+
+            <br>
+
+            <a
+                href="https://t.me/Herohanter"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary">
+                Открыть Telegram
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section reveal" id="support">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-title">🎫 Поддержка</div>
+            <div class="section-sub">Нужна помощь?</div>
+        </div>
+
+        <div class="support">
+
+            <div class="support-card">
+                <h3>Telegram</h3>
+                <p>Свяжись по поводу покупки, заказа или промокода.</p>
+
+                <br>
+
+                <a
+                    href="https://t.me/Herohanter"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-primary">
+                    @Herohanter
+                </a>
+            </div>
+
+            <div class="support-card">
+                <h3>Discord</h3>
+                <p>Discord: fluger_228</p>
+
+                <br>
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="copyDiscord()">
+                    Скопировать
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section reveal">
+    <div class="container">
+
+        <div class="info-grid">
+
+            <div class="panel">
+                <h3>Storm Visuals</h3>
+                <p>
+                    Pulse Visuals и Really Visuals в одном магазине.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Контакты</h3>
+
+                <div class="contact">
+
+                    <a
+                        href="https://t.me/Herohanter"
+                        target="_blank"
+                        rel="noopener">
+                        📨 Telegram: @Herohanter
+                    </a>
+
+                    <button onclick="copyDiscord()">
+                        💬 Discord: fluger_228
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<footer class="footer">
+    <div class="container">
+        © 2026 Storm Visuals
+        <br><br>
+        Pulse Visuals × Really Visuals
+    </div>
+</footer>
+
+
+<div class="mobile-menu">
+    <a href="#">🏠<span>Главная</span></a>
+    <a href="#shop">🛍️<span>Магазин</span></a>
+    <a href="#favorites">❤️<span>Избранное</span></a>
+    <a href="#reviews">⭐<span>Отзывы</span></a>
+    <a href="#" onclick="openCart();return false">🛒<span>Корзина</span></a>
+</div>
+
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay" onclick="closeOnBackdrop(event,'cartOverlay',closeCart)">
+    <aside class="drawer">
+
+        <div class="drawer-head">
+            <h3>🛒 Корзина</h3>
+
+            <button class="close" onclick="closeCart()">×</button>
+        </div>
+
+        <div class="cart-empty" id="cartEmpty">
+            Корзина пока пустая.
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-bottom" id="cartBottom" style="display:none">
+
+            <div class="summary-row">
+                <span>До скидки</span>
+                <strong id="cartSubtotal">0 грн</strong>
+            </div>
+
+            <div class="summary-row discount-row" id="discountRow">
+                <span>Скидка</span>
+                <strong id="discountValue">-0 грн</strong>
+            </div>
+
+            <div class="summary-row total">
+                <span>Итого</span>
+                <span id="cartTotal">0 грн</span>
+            </div>
+
+            <div class="promo-row">
+                <input id="promoInput" placeholder="Промокод">
+                <button class="btn btn-secondary" onclick="applyPromo()">Применить</button>
+            </div>
+
+            <div id="promoMessage" style="font-size:12px;color:var(--muted);margin-bottom:10px"></div>
+
+            <button
+                class="btn btn-primary"
+                onclick="openCheckout()">
+                Оформить заказ
+            </button>
+
+            <button
+                class="btn btn-secondary"
+                style="width:100%;margin-top:9px;"
+                onclick="clearCart()">
+                Очистить корзину
+            </button>
+
+        </div>
+    </aside>
+</div>
+
+
+<!-- PROFILE -->
+<div class="overlay" id="profileOverlay" onclick="closeOnBackdrop(event,'profileOverlay',closeProfile)">
+    <aside class="drawer">
+
+        <div class="drawer-head">
+            <h3>👤 Мой профиль</h3>
+            <button class="close" onclick="closeProfile()">×</button>
+        </div>
+
+        <div class="profile-main">
+            <div class="profile-avatar" id="profileAvatar">A</div>
+
+            <div>
+                <div class="profile-name" id="profileName">Alex</div>
+
+                <div class="profile-status">
+                    Статус:
+                    <span id="profileStatus">⭐ Regular</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+
+            <div class="stat-box">
+                <strong id="ordersStat">0</strong>
+                <span>Заказов</span>
+            </div>
+
+            <div class="stat-box">
+                <strong id="purchasesStat">0</strong>
+                <span>Покупок</span>
+            </div>
+
+            <div class="stat-box">
+                <strong id="reviewsStat">0</strong>
+                <span>Отзывов</span>
+            </div>
+
+            <div class="stat-box">
+                <strong id="favoritesStat">0</strong>
+                <span>Избранных</span>
+            </div>
+
+        </div>
+
+        <div class="history">
+            <div class="history-title">📜 История заказов</div>
+            <div id="orderHistory"></div>
+        </div>
+
+        <button
+            class="btn btn-secondary"
+            style="width:100%;margin-top:10px;"
+            onclick="editProfileName()">
+            Изменить имя
+        </button>
+
+    </aside>
+</div>
+
+
+<!-- NOTIFICATIONS -->
+<div class="overlay" id="notificationsOverlay" onclick="closeOnBackdrop(event,'notificationsOverlay',closeNotifications)">
+    <aside class="drawer">
+
+        <div class="drawer-head">
+            <h3>🔔 Уведомления</h3>
+
+            <button class="close" onclick="closeNotifications()">×</button>
+        </div>
+
+        <div class="notification-list" id="notificationList"></div>
+
+        <button
+            class="btn btn-secondary"
+            style="width:100%;margin-top:15px;"
+            onclick="clearNotifications()">
+            Очистить уведомления
+        </button>
+
+    </aside>
+</div>
+
+
+<!-- SETTINGS -->
+<div class="modal" id="settingsModal">
+    <div class="modal-box">
+
+        <div class="drawer-head">
+            <h3>🎨 Настройки эффектов</h3>
+            <button class="close" onclick="closeSettings()">×</button>
+        </div>
+
+        <p>
+            Настрой внешний вид Storm Visuals.
+        </p>
+
+        <div class="settings-list">
+
+            <div class="setting-row">
+                <span>Glow</span>
+                <button class="switch on" id="effectGlow" onclick="toggleEffect('glow')"></button>
+            </div>
+
+            <div class="setting-row">
+                <span>Particles</span>
+                <button class="switch on" id="effectParticles" onclick="toggleEffect('particles')"></button>
+            </div>
+
+            <div class="setting-row">
+                <span>Rain</span>
+                <button class="switch" id="effectRain" onclick="toggleEffect('rain')"></button>
+            </div>
+
+            <div class="setting-row">
+                <span>Aurora</span>
+                <button class="switch on" id="effectAurora" onclick="toggleEffect('aurora')"></button>
+            </div>
+
+            <div class="setting-row">
+                <span>Cursor</span>
+                <button class="switch on" id="effectCursor" onclick="toggleEffect('cursor')"></button>
+            </div>
+
+            <div class="setting-row">
+                <span>Sound</span>
+                <button class="switch" id="effectSound" onclick="toggleEffect('sound')"></button>
+            </div>
+
+            <div class="setting-row">
+
+                <span>Язык</span>
+
+                <div class="language-row">
+                    <button class="language-btn" id="langRU" onclick="setLanguage('ru')">RU</button>
+                    <button class="language-btn" id="langUA" onclick="setLanguage('ua')">UA</button>
+                    <button class="language-btn" id="langEN" onclick="setLanguage('en')">EN</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal">
+    <div class="modal-box">
+
+        <div class="drawer-head">
+            <h3 id="productModalTitle">Визуал</h3>
+            <button class="close" onclick="closeProduct()">×</button>
+        </div>
+
+        <p id="productModalText"></p>
+
+        <div class="modal-grid">
+
+            <div class="feature">
+                <strong>🎨 Стиль</strong>
+                <span>Modern Visual</span>
+            </div>
+
+            <div class="feature">
+                <strong>⚡ Формат</strong>
+                <span>Digital</span>
+            </div>
+
+            <div class="feature">
+                <strong>❤️ Избранное</strong>
+                <span>Доступно</span>
+            </div>
+
+            <div class="feature">
+                <strong>📦 Тип</strong>
+                <span>Пакет</span>
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="btn btn-secondary" onclick="closeProduct()">
+                Закрыть
+            </button>
+
+            <button class="btn btn-primary" id="modalBuyButton">
+                В корзину
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-box">
+
+        <div class="drawer-head">
+            <h3>ОФОРМЛЕНИЕ ЗАКАЗА</h3>
+            <button class="close" onclick="closeCheckout()">×</button>
+        </div>
+
+        <p>
+            Проверь товары и добавь данные для связи.
+        </p>
+
+        <div class="checkout-grid">
+
+            <div class="checkout-card">
+
+                <strong>Товары</strong>
+
+                <div
+                    id="checkoutProducts"
+                    class="checkout-products">
+                </div>
+
+                <div
+                    class="checkout-total"
+                    id="checkoutTotal">
+                    Итого: 0 грн
+                </div>
+
+            </div>
+
+            <div class="checkout-card">
+
+                <div class="checkout-label">
+                    Telegram
+                </div>
+
+                <input
+                    id="checkoutTelegram"
+                    class="form-input"
+                    value="@Herohanter"
+                    placeholder="@username"
+                    style="margin-top:6px;">
+
+                <div class="checkout-label">
+                    Комментарий
+                </div>
+
+                <textarea
+                    id="checkoutComment"
+                    class="form-textarea"
+                    placeholder="Например: хочу получить визуал сегодня">
+                </textarea>
+
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn btn-secondary"
+                onclick="closeCheckout()">
+                Отмена
+            </button>
+
+            <button
+                class="btn btn-primary"
+                onclick="createOrder()">
+                ОФОРМИТЬ
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ORDER SUCCESS -->
+<div class="modal" id="orderModal">
+    <div class="modal-box">
+
+        <div class="drawer-head">
+
+            <h3>✓ Заказ создан</h3>
+
+            <button
+                class="close"
+                onclick="closeOrder()">
+                ×
+            </button>
+
+        </div>
+
+        <p id="orderText"></p>
+
+        <div
+            class="order-copy"
+            id="orderCopyText">
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn btn-secondary"
+                onclick="copyOrderData()">
+                📋 Скопировать данные заказа
+            </button>
+
+            <a
+                class="btn btn-primary"
+                href="https://t.me/Herohanter"
+                target="_blank"
+                rel="noopener">
+                Telegram
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- FULL PREVIEW -->
+<div class="modal" id="previewModal">
+    <div class="modal-box full-preview">
+
+        <div class="preview-stage">
+
+            <button
+                class="preview-arrow left"
+                onclick="changePreview(-1)">
+                ←
+            </button>
+
+            <div
+                class="preview-full-text"
+                id="fullPreviewText">
+                PULSE<br>VISUALS
+            </div>
+
+            <button
+                class="preview-arrow right"
+                onclick="changePreview(1)">
+                →
+            </button>
+
+            <button
+                class="preview-close"
+                onclick="closePreview()">
+                ×
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function escapeHtml(text){
+
+    const div = document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+function getJSON(key,fallback){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(key)
+            || JSON.stringify(fallback)
+        );
+
+    }catch{
+
+        return fallback;
+
+    }
+
+}
+
+function saveJSON(key,value){
+
+    localStorage.setItem(
+        key,
+        JSON.stringify(value)
+    );
+
+}
+
+function showToast(text){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = text;
+
+    toast.classList.add("show");
+
+    clearTimeout(window.stormToastTimer);
+
+    window.stormToastTimer =
+        setTimeout(
+            function(){
+                toast.classList.remove("show");
+            },
+            2300
+        );
+
+}
+
+function closeOnBackdrop(event,id,callback){
+
+    if(
+        event.target.id === id
+    ){
+        callback();
+    }
+
+}
+
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+const PRODUCTS = {
+
+    pulse:{
+        name:"Pulse Visuals",
+        price:40,
+        description:
+            "Неоновый визуал с современным стилем и эффектным оформлением.",
+        slides:[
+            "PULSE<br>VISUALS",
+            "PULSE<br>NEON",
+            "PULSE<br>STYLE"
+        ]
+    },
+
+    really:{
+        name:"Really Visuals",
+        price:20,
+        description:
+            "Фиолетово-розовый визуальный стиль с современным дизайном.",
+        slides:[
+            "REALLY<br>VISUALS",
+            "REALLY<br>COLOR",
+            "REALLY<br>STYLE"
+        ]
+    }
+
+};
+
+
+/* =========================================================
+   THEME
+========================================================= */
+
+function toggleTheme(){
+
+    document.body
+        .classList
+        .toggle("light");
+
+    localStorage.setItem(
+        "stormTheme",
+        document.body.classList.contains("light")
+            ? "light"
+            : "dark"
+    );
+
+}
+
+if(
+    localStorage.getItem(
+        "stormTheme"
+    ) === "light"
+){
+    document.body.classList.add("light");
+}
+
+
+/* =========================================================
+   CART
+========================================================= */
+
+let cart =
+    getJSON(
+        "stormCart",
+        []
+    );
+
+let discountPercent =
+    Number(
+        localStorage.getItem(
+            "stormDiscount"
+        ) || 0
+    );
+
+function saveCart(){
+
+    saveJSON(
+        "stormCart",
+        cart
+    );
+
+}
+
+function addToCart(
+    name,
+    price
+){
+
+    const existing =
+        cart.find(
+            item =>
+                item.name === name
+        );
+
+    if(existing){
+
+        existing.qty += 1;
+
+    }else{
+
+        cart.push({
+            name:name,
+            price:Number(price),
+            qty:1
+        });
+
+    }
+
+    saveCart();
+
+    updateCart();
+
+    showToast(
+        "✓ " +
+        name +
+        " добавлен в корзину"
+    );
+
+    addNotification(
+        "Добавлен товар",
+        name + " добавлен в корзину."
+    );
+
+    openCart();
+
+}
+
+function addCollection(){
+
+    cart = [
+        {
+            name:"Pulse Visuals",
+            price:40,
+            qty:1
+        },
+        {
+            name:"Really Visuals",
+            price:20,
+            qty:1
+        }
+    ];
+
+    saveCart();
+
+    updateCart();
+
+    showToast(
+        "⚡ Коллекция добавлена"
+    );
+
+    openCart();
+
+}
+
+function changeQty(
+    index,
+    amount
+){
+
+    if(
+        !cart[index]
+    ){
+        return;
+    }
+
+    cart[index].qty += amount;
+
+    if(
+        cart[index].qty <= 0
+    ){
+
+        cart.splice(
+            index,
+            1
+        );
+
+    }
+
+    saveCart();
+
+    updateCart();
+
+}
+
+function removeFromCart(
+    index
+){
+
+    cart.splice(
+        index,
+        1
+    );
+
+    saveCart();
+
+    updateCart();
+
+    showToast(
+        "Товар удалён"
+    );
+
+}
+
+function clearCart(){
+
+    cart = [];
+
+    discountPercent = 0;
+
+    localStorage.setItem(
+        "stormDiscount",
+        "0"
+    );
+
+    saveCart();
+
+    updateCart();
+
+    showToast(
+        "Корзина очищена"
+    );
+
+}
+
+function calculateTotals(){
+
+    let subtotal = 0;
+
+    cart.forEach(
+        function(item){
+
+            subtotal +=
+                item.price *
+                item.qty;
+
+        }
+    );
+
+    const discount =
+        subtotal *
+        discountPercent /
+        100;
+
+    return {
+
+        subtotal:subtotal,
+
+        discount:discount,
+
+        total:subtotal-discount
+
+    };
+
+}
+
+function updateCart(){
+
+    const items =
+        document.getElementById(
+            "cartItems"
+        );
+
+    const empty =
+        document.getElementById(
+            "cartEmpty"
+        );
+
+    const bottom =
+        document.getElementById(
+            "cartBottom"
+        );
+
+    const count =
+        document.getElementById(
+            "cartCount"
+        );
+
+    const subtotalElement =
+        document.getElementById(
+            "cartSubtotal"
+        );
+
+    const totalElement =
+        document.getElementById(
+            "cartTotal"
+        );
+
+    const discountRow =
+        document.getElementById(
+            "discountRow"
+        );
+
+    const discountValue =
+        document.getElementById(
+            "discountValue"
+        );
+
+
+    items.innerHTML = "";
+
+
+    let totalItems = 0;
+
+    cart.forEach(
+        function(item){
+
+            totalItems +=
+                item.qty;
+
+        }
+    );
+
+
+    count.textContent =
+        totalItems;
+
+
+    if(
+        cart.length === 0
+    ){
+
+        empty.style.display =
+            "block";
+
+        bottom.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    empty.style.display =
+        "none";
+
+    bottom.style.display =
+        "block";
+
+
+    cart.forEach(
+        function(item,index){
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+            row.className =
+                "cart-item";
+
+            row.innerHTML = `
+
+                <div class="cart-main">
+
+                    <div class="cart-name">
+                        ${escapeHtml(item.name)}
+                    </div>
+
+                    <div class="cart-price">
+                        ${item.price} грн × ${item.qty}
+                    </div>
+
+                    <div class="qty">
+
+                        <button
+                            onclick="
+                                changeQty(
+                                    ${index},
+                                    -1
+                                )
+                            ">
+                            −
+                        </button>
+
+                        <span>
+                            ${item.qty}
+                        </span>
+
+                        <button
+                            onclick="
+                                changeQty(
+                                    ${index},
+                                    1
+                                )
+                            ">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="remove"
+                    onclick="
+                        removeFromCart(
+                            ${index}
+                        )
+                    ">
+                    ×
+                </button>
+
+            `;
+
+            items.appendChild(
+                row
+            );
+
+        }
+    );
+
+
+    const totals =
+        calculateTotals();
+
+
+    subtotalElement.textContent =
+        totals.subtotal.toFixed(0) +
+        " грн";
+
+    totalElement.textContent =
+        totals.total.toFixed(0) +
+        " грн";
+
+
+    if(
+        totals.discount > 0
+    ){
+
+        discountRow.style.display =
+            "flex";
+
+        discountValue.textContent =
+            "-" +
+            totals.discount.toFixed(0) +
+            " грн";
+
+    }else{
+
+        discountRow.style.display =
+            "none";
+
+    }
+
+}
+
+function openCart(){
+
+    document
+        .getElementById(
+            "cartOverlay"
+        )
+        .classList
+        .add("show");
+
+}
+
+function closeCart(){
+
+    document
+        .getElementById(
+            "cartOverlay"
+        )
+        .classList
+        .remove("show");
+
+}
+
+
+/* =========================================================
+   PROMO
+========================================================= */
+
+function applyPromo(){
+
+    const input =
+        document.getElementById(
+            "promoInput"
+        );
+
+    const message =
+        document.getElementById(
+            "promoMessage"
+        );
+
+    const code =
+        input.value
+            .trim()
+            .toLowerCase();
+
+
+    if(
+        code === "sethqwizex"
+    ){
+
+        discountPercent = 10;
+
+        localStorage.setItem(
+            "stormDiscount",
+            "10"
+        );
+
+        message.textContent =
+            "✓ Промокод применён. Скидка 10%.";
+
+    }
+    else if(
+        code === "fluger"
+    ){
+
+        discountPercent = 20;
+
+        localStorage.setItem(
+            "stormDiscount",
+            "20"
+        );
+
+        message.textContent =
+            "✓ Промокод применён. Скидка 20%.";
+
+    }
+    else{
+
+        discountPercent = 0;
+
+        localStorage.setItem(
+            "stormDiscount",
+            "0"
+        );
+
+        message.textContent =
+            "✕ Неверный или неактивный промокод.";
+
+    }
+
+
+    updateCart();
+
+}
+
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+function openCheckout(){
+
+    if(
+        cart.length === 0
+    ){
+
+        showToast(
+            "Корзина пустая"
+        );
+
+        return;
+
+    }
+
+
+    renderCheckout();
+
+    document
+        .getElementById(
+            "checkoutModal"
+        )
+        .classList
+        .add("show");
+
+}
+
+function renderCheckout(){
+
+    const box =
+        document.getElementById(
+            "checkoutProducts"
+        );
+
+    box.innerHTML = "";
+
+    cart.forEach(
+        function(item){
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+            row.className =
+                "checkout-product";
+
+            row.innerHTML = `
+
+                <span>
+                    ${escapeHtml(item.name)}
+                    × ${item.qty}
+                </span>
+
+                <strong>
+                    ${(item.price * item.qty).toFixed(0)}
+                    грн
+                </strong>
+
+            `;
+
+            box.appendChild(
+                row
+            );
+
+        }
+    );
+
+    const totals =
+        calculateTotals();
+
+    document.getElementById(
+        "checkoutTotal"
+    ).textContent =
+        "Итого: " +
+        totals.total.toFixed(0) +
+        " грн";
+
+}
+
+function closeCheckout(){
+
+    document
+        .getElementById(
+            "checkoutModal"
+        )
+        .classList
+        .remove("show");
+
+}
+
+function createOrder(){
+
+    if(
+        cart.length === 0
+    ){
+        return;
+    }
+
+    const totals =
+        calculateTotals();
+
+    const code =
+        "SV" +
+        Math.floor(
+            1000 +
+            Math.random() *
+            9000
+        );
+
+    const telegram =
+        document
+            .getElementById(
+                "checkoutTelegram"
+            )
+            .value
+            .trim()
+            || "@Herohanter";
+
+    const comment =
+        document
+            .getElementById(
+                "checkoutComment"
+            )
+            .value
+            .trim();
+
+    const productsText =
+        cart
+            .map(
+                item =>
+                    item.name +
+                    " × " +
+                    item.qty
+            )
+            .join(", ");
+
+
+    const order = {
+
+        code:code,
+
+        items:
+            JSON.parse(
+                JSON.stringify(
+                    cart
+                )
+            ),
+
+        products:productsText,
+
+        subtotal:totals.subtotal,
+
+        discount:totals.discount,
+
+        total:totals.total,
+
+        telegram:telegram,
+
+        comment:comment,
+
+        status:"✓ Создан",
+
+        date:
+            new Date()
+                .toLocaleString(
+                    "ru-RU"
+                )
+
+    };
+
+
+    const orders =
+        getJSON(
+            "stormOrders",
+            []
+        );
+
+
+    orders.unshift(
+        order
+    );
+
+
+    saveJSON(
+        "stormOrders",
+        orders
+    );
+
+
+    localStorage.setItem(
+        "stormLastOrder",
+        code
+    );
+
+
+    const copyText =
+        "Заказ: " +
+        code +
+        "\n" +
+        "Товары: " +
+        productsText +
+        "\n" +
+        "До скидки: " +
+        totals.subtotal.toFixed(0) +
+        " грн\n" +
+        "Скидка: -" +
+        totals.discount.toFixed(0) +
+        " грн\n" +
+        "Итого: " +
+        totals.total.toFixed(0) +
+        " грн\n" +
+        "Telegram: " +
+        telegram +
+        (
+            comment
+                ? "\nКомментарий: " +
+                  comment
+                : ""
+        );
+
+
+    document.getElementById(
+        "orderText"
+    ).textContent =
+        "Номер заказа: " +
+        code +
+        ". Сумма: " +
+        totals.total.toFixed(0) +
+        " грн.";
+
+    document.getElementById(
+        "orderCopyText"
+    ).textContent =
+        copyText;
+
+
+    window.stormLastOrderCopy =
+        copyText;
+
+
+    cart = [];
+
+    discountPercent = 0;
+
+    saveCart();
+
+    localStorage.setItem(
+        "stormDiscount",
+        "0"
+    );
+
+    updateCart();
+
+    closeCheckout();
+
+    closeCart();
+
+    addNotification(
+        "Заказ создан",
+        "Заказ " +
+        code +
+        " успешно создан."
+    );
+
+    document
+        .getElementById(
+            "orderModal"
+        )
+        .classList
+        .add("show");
+
+    renderProfile();
+
+}
+
+function checkout(){
+
+    openCheckout();
+
+}
+
+function copyOrderData(){
+
+    const text =
+        window.stormLastOrderCopy
+        || "";
+
+    if(
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+    ){
+
+        navigator.clipboard
+            .writeText(
+                text
+            )
+            .then(
+                function(){
+
+                    showToast(
+                        "✓ Данные заказа скопированы"
+                    );
+
+                }
+            )
+            .catch(
+                function(){
+
+                    showToast(
+                        "Скопируй текст из окна заказа"
+                    );
+
+                }
+            );
+
+    }
+
+}
+
+function closeOrder(){
+
+    document
+        .getElementById(
+            "orderModal"
+        )
+        .classList
+        .remove("show");
+
+}
+
+
+/* =========================================================
+   PRODUCT MODAL
+========================================================= */
+
+let selectedProduct = null;
+
+function showProduct(
+    name,
+    price,
+    description,
+    id
+){
+
+    selectedProduct = {
+
+        name:name,
+
+        price:Number(price),
+
+        id:id
+
+    };
+
+
+    document.getElementById(
+        "productModalTitle"
+    ).textContent =
+        name +
+        " — " +
+        price +
+        " грн";
+
+
+    document.getElementById(
+        "productModalText"
+    ).textContent =
+        description;
+
+
+    document
+        .getElementById(
+            "productModal"
+        )
+        .classList
+        .add("show");
+
+
+    document.getElementById(
+        "modalBuyButton"
+    ).onclick =
+        function(){
+
+            addToCart(
+                selectedProduct.name,
+                selectedProduct.price
+            );
+
+            closeProduct();
+
+        };
+
+}
+
+function closeProduct(){
+
+    document
+        .getElementById(
+            "productModal"
+        )
+        .classList
+        .remove("show");
+
+}
+
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+let productFilter = "all";
+
+function setProductFilter(
+    filter,
+    button
+){
+
+    productFilter =
+        filter;
+
+    document
+        .querySelectorAll(
+            "#shop .filter"
+        )
+        .forEach(
+            function(btn){
+
+                btn.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+    button.classList.add(
+        "active"
+    );
+
+    filterProducts();
+
+}
+
+function filterProducts(){
+
+    const input =
+        document.getElementById(
+            "searchInput"
+        );
+
+    const query =
+        input
+        ? input.value
+            .trim()
+            .toLowerCase()
+        : "";
+
+
+    document
+        .querySelectorAll(
+            "#products .product"
+        )
+        .forEach(
+            function(product){
+
+                const name =
+                    product.dataset.name
+                        .toLowerCase();
+
+                const tag =
+                    product.dataset.tag;
+
+                const matchesSearch =
+                    name.includes(
+                        query
+                    );
+
+                const matchesFilter =
+                    productFilter === "all"
+                    ||
+                    tag === productFilter;
+
+                product.style.display =
+                    matchesSearch &&
+                    matchesFilter
+                    ? ""
+                    : "none";
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   FAVORITES
+========================================================= */
+
+function getFavorites(){
+
+    return getJSON(
+        "stormFavorites",
+        []
+    );
+
+}
+
+function isFavorite(id){
+
+    return getFavorites()
+        .includes(id);
+
+}
+
+function toggleFavorite(
+    id,
+    button
+){
+
+    let favorites =
+        getFavorites();
+
+
+    if(
+        favorites.includes(id)
+    ){
+
+        favorites =
+            favorites.filter(
+                item =>
+                    item !== id
+            );
+
+        button.textContent = "♡";
+
+        button.classList
+            .remove("active");
+
+        showToast(
+            "Удалено из избранного"
+        );
+
+    }else{
+
+        favorites.push(id);
+
+        button.textContent = "♥";
+
+        button.classList
+            .add("active");
+
+        showToast(
+            "❤️ Добавлено в избранное"
+        );
+
+    }
+
+
+    saveJSON(
+        "stormFavorites",
+        favorites
+    );
+
+    renderFavorites();
+
+    renderProfile();
+
+}
+
+function syncFavoriteButtons(){
+
+    const favorites =
+        getFavorites();
+
+
+    document
+        .querySelectorAll(
+            ".product-fav"
+        )
+        .forEach(
+            function(button){
+
+                const id =
+                    button.dataset.favId;
+
+                const active =
+                    favorites.includes(
+                        id
+                    );
+
+                button.classList.toggle(
+                    "active",
+                    active
+                );
+
+                button.textContent =
+                    active
+                    ? "♥"
+                    : "♡";
+
+            }
+        );
+
+}
+
+function renderFavorites(){
+
+    const list =
+        document.getElementById(
+            "favoritesList"
+        );
+
+    list.innerHTML = "";
+
+
+    const favorites =
+        getFavorites();
+
+
+    if(
+        favorites.length === 0
+    ){
+
+        list.innerHTML =
+            `
+            <div class="review-card">
+                Пока нет избранных визуалов.
+                Нажми ♡ на карточке товара.
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    favorites.forEach(
+        function(id){
+
+            const product =
+                PRODUCTS[id];
+
+            if(
+                !product
+            ){
+                return;
+            }
+
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+            card.className =
+                "product";
+
+
+            card.innerHTML = `
+
+                <button
+                    class="product-fav active"
+                    onclick="
+                        toggleFavorite(
+                            '${id}',
+                            this
+                        )
+                    ">
+                    ♥
+                </button>
+
+                <div class="product-top">
+
+                    <div class="product-icon">
+                        ${id === "pulse" ? "⚡" : "◆"}
+                    </div>
+
+                    <div class="tag">
+                        FAVORITE
+                    </div>
+
+                </div>
+
+                <div
+                    class="preview-gallery"
+                    onclick="openPreview('${id}')">
+
+                    <div class="preview-slide active">
+
+                        <div class="preview-text">
+                            ${product.slides[0]}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <p class="product-desc">
+                    ${product.description}
+                </p>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ${product.price}
+                        грн
+                        <small>/ пакет</small>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="
+                            addToCart(
+                                '${product.name}',
+                                ${product.price}
+                            )
+                        ">
+                        В корзину
+                    </button>
+
+                </div>
+            `;
+
+
+            list.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PREVIEW
+========================================================= */
+
+let previewId = "pulse";
+let previewIndex = 0;
+
+function openPreview(id){
+
+    previewId =
+        id;
+
+    previewIndex =
+        0;
+
+    renderFullPreview();
+
+    document
+        .getElementById(
+            "previewModal"
+        )
+        .classList
+        .add("show");
+
+}
+
+function renderFullPreview(){
+
+    const product =
+        PRODUCTS[previewId];
+
+    if(
+        !product
+    ){
+        return;
+    }
+
+    document.getElementById(
+        "fullPreviewText"
+    ).innerHTML =
+        product.slides[
+            previewIndex
+        ];
+
+}
+
+function changePreview(
+    amount
+){
+
+    const product =
+        PRODUCTS[previewId];
+
+    previewIndex =
+        (
+            previewIndex +
+            amount +
+            product.slides.length
+        )
+        %
+        product.slides.length;
+
+    renderFullPreview();
+
+}
+
+function closePreview(){
+
+    document
+        .getElementById(
+            "previewModal"
+        )
+        .classList
+        .remove("show");
+
+}
+
+function setupPreviewGalleries(){
+
+    document
+        .querySelectorAll(
+            ".preview-gallery"
+        )
+        .forEach(
+            function(gallery){
+
+                const slides =
+                    gallery.querySelectorAll(
+                        ".preview-slide"
+                    );
+
+                const dots =
+                    gallery.querySelectorAll(
+                        ".preview-dot"
+                    );
+
+                let index = 0;
+
+
+                setInterval(
+                    function(){
+
+                        if(
+                            slides.length === 0
+                        ){
+                            return;
+                        }
+
+                        slides[index]
+                            .classList
+                            .remove(
+                                "active"
+                            );
+
+                        if(
+                            dots[index]
+                        ){
+
+                            dots[index]
+                                .classList
+                                .remove(
+                                    "active"
+                                );
+
+                        }
+
+                        index =
+                            (
+                                index +
+                                1
+                            )
+                            %
+                            slides.length;
+
+
+                        slides[index]
+                            .classList
+                            .add(
+                                "active"
+                            );
+
+                        if(
+                            dots[index]
+                        ){
+
+                            dots[index]
+                                .classList
+                                .add(
+                                    "active"
+                                );
+
+                        }
+
+                    },
+                    2600
+                );
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+function getProfileName(){
+
+    return (
+        localStorage.getItem(
+            "stormProfileName"
+        )
+        ||
+        "Alex"
+    );
+
+}
+
+function renderProfile(){
+
+    const name =
+        getProfileName();
+
+    const orders =
+        getJSON(
+            "stormOrders",
+            []
+        );
+
+    const reviews =
+        getJSON(
+            "stormReviews",
+            []
+        );
+
+    const favorites =
+        getFavorites();
+
+
+    let purchases = 0;
+
+
+    orders.forEach(
+        function(order){
+
+            if(
+                Array.isArray(
+                    order.items
+                )
+            ){
+
+                order.items.forEach(
+                    function(item){
+
+                        purchases +=
+                            Number(
+                                item.qty || 0
+                            );
+
+                    }
+                );
+
+            }
+
+        }
+    );
+
+
+    const initial =
+        name
+            .charAt(0)
+            .toUpperCase();
+
+
+    document.getElementById(
+        "profileAvatar"
+    ).textContent =
+        initial;
+
+
+    document.getElementById(
+        "profileName"
+    ).textContent =
+        name;
+
+
+    document.getElementById(
+        "ordersStat"
+    ).textContent =
+        orders.length;
+
+
+    document.getElementById(
+        "purchasesStat"
+    ).textContent =
+        purchases;
+
+
+    document.getElementById(
+        "reviewsStat"
+    ).textContent =
+        reviews.length;
+
+
+    document.getElementById(
+        "favoritesStat"
+    ).textContent =
+        favorites.length;
+
+
+    let status =
+        "Starter";
+
+
+    if(
+        orders.length >= 10
+    ){
+
+        status =
+            "VIP";
+
+    }else if(
+        orders.length >= 3
+    ){
+
+        status =
+            "Regular";
+
+    }
+
+
+    document.getElementById(
+        "profileStatus"
+    ).textContent =
+        "⭐ " +
+        status;
+
+
+    const history =
+        document.getElementById(
+            "orderHistory"
+        );
+
+    history.innerHTML = "";
+
+
+    if(
+        orders.length === 0
+    ){
+
+        history.innerHTML =
+            `
+            <div style="color:var(--muted)">
+                Пока нет заказов.
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    orders.forEach(
+        function(order){
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className =
+                "history-card";
+
+
+            card.innerHTML = `
+
+                <div class="history-top">
+
+                    <strong>
+                        ${escapeHtml(
+                            order.code
+                        )}
+                    </strong>
+
+                    <strong>
+                        ${Number(
+                            order.total
+                        ).toFixed(0)}
+                        грн
+                    </strong>
+
+                </div>
+
+                <div class="history-products">
+                    ${escapeHtml(
+                        order.products
+                    )}
+                </div>
+
+                <div class="history-status">
+                    ${escapeHtml(
+                        order.status
+                    )}
+                    ·
+                    ${escapeHtml(
+                        order.date
+                    )}
+                </div>
+            `;
+
+
+            history.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+function openProfile(){
+
+    renderProfile();
+
+    document
+        .getElementById(
+            "profileOverlay"
+        )
+        .classList
+        .add("show");
+
+}
+
+function closeProfile(){
+
+    document
+        .getElementById(
+            "profileOverlay"
+        )
+        .classList
+        .remove("show");
+
+}
+
+function editProfileName(){
+
+    const current =
+        getProfileName();
+
+    const name =
+        prompt(
+            "Введите имя:",
+            current
+        );
+
+    if(
+        name &&
+        name.trim()
+    ){
+
+        localStorage.setItem(
+            "stormProfileName",
+            name.trim()
+        );
+
+        renderProfile();
+
+        showToast(
+            "✓ Имя сохранено"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+let notifications =
+    getJSON(
+        "stormNotifications",
+        [
+            {
+                title:"Новое поступление",
+                text:"Storm Visuals обновлён."
+            },
+            {
+                title:"Промокод активирован",
+                text:"Проверь доступные скидки."
+            },
+            {
+                title:"Заказ обновлён",
+                text:"История заказов доступна."
+            }
+        ]
+    );
+
+function saveNotifications(){
+
+    saveJSON(
+        "stormNotifications",
+        notifications
+    );
+
+}
+
+function renderNotifications(){
+
+    const list =
+        document.getElementById(
+            "notificationList"
+        );
+
+    list.innerHTML = "";
+
+
+    if(
+        notifications.length === 0
+    ){
+
+        list.innerHTML =
+            `
+            <div class="notification-card">
+                <strong>Нет уведомлений</strong>
+                <span>
+                    Здесь будут появляться новые события.
+                </span>
+            </div>
+            `;
+
+    }else{
+
+        notifications.forEach(
+            function(item){
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "notification-card";
+
+                card.innerHTML = `
+
+                    <strong>
+                        ${escapeHtml(
+                            item.title
+                        )}
+                    </strong>
+
+                    <span>
+                        ${escapeHtml(
+                            item.text
+                        )}
+                    </span>
+
+                `;
+
+                list.appendChild(
+                    card
+                );
+
+            }
+        );
+
+    }
+
+
+    document.getElementById(
+        "notifyBadge"
+    ).textContent =
+        notifications.length;
+
+}
+
+function addNotification(
+    title,
+    text
+){
+
+    notifications.unshift({
+
+        title:title,
+
+        text:text
+
+    });
+
+
+    notifications =
+        notifications.slice(
+            0,
+            10
+        );
+
+
+    saveNotifications();
+
+    renderNotifications();
+
+}
+
+function openNotifications(){
+
+    renderNotifications();
+
+    document
+        .getElementById(
+            "notificationsOverlay"
+        )
+        .classList
+        .add("show");
+
+}
+
+function closeNotifications(){
+
+    document
+        .getElementById(
+            "notificationsOverlay"
+        )
+        .classList
+        .remove("show");
+
+}
+
+function clearNotifications(){
+
+    notifications = [];
+
+    saveNotifications();
+
+    renderNotifications();
+
+    showToast(
+        "Уведомления очищены"
+    );
+
+}
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+
+let selectedRating = 0;
+let reviewFilter = "all";
+
+function setupStars(){
+
+    document
+        .querySelectorAll(
+            "#starsPicker button"
+        )
+        .forEach(
+            function(button){
+
+                button.addEventListener(
+                    "click",
+                    function(){
+
+                        selectedRating =
+                            Number(
+                                button.dataset.rating
+                            );
+
+
+                        document
+                            .querySelectorAll(
+                                "#starsPicker button"
+                            )
+                            .forEach(
+                                function(star){
+
+                                    star.classList.toggle(
+                                        "active",
+                                        Number(
+                                            star.dataset.rating
+                                        ) <=
+                                        selectedRating
+                                    );
+
+                                }
+                            );
+
+                    }
+                );
+
+            }
+        );
+
+}
+
+function addReview(){
+
+    const name =
+        document
+            .getElementById(
+                "reviewName"
+            )
+            .value
+            .trim();
+
+    const text =
+        document
+            .getElementById(
+                "reviewText"
+            )
+            .value
+            .trim();
+
+
+    if(!name){
+
+        showToast(
+            "Напиши своё имя"
+        );
+
+        return;
+
+    }
+
+
+    if(
+        selectedRating === 0
+    ){
+
+        showToast(
+            "Выбери оценку"
+        );
+
+        return;
+
+    }
+
+
+    if(!text){
+
+        showToast(
+            "Напиши текст отзыва"
+        );
+
+        return;
+
+    }
+
+
+    const reviews =
+        getJSON(
+            "stormReviews",
+            []
+        );
+
+
+    reviews.unshift({
+
+        name:name,
+
+        rating:selectedRating,
+
+        text:text,
+
+        date:
+            new Date()
+                .toLocaleDateString(
+                    "ru-RU"
+                ),
+
+        approved:false
+
+    });
+
+
+    saveJSON(
+        "stormReviews",
+        reviews
+    );
+
+
+    document.getElementById(
+        "reviewName"
+    ).value = "";
+
+    document.getElementById(
+        "reviewText"
+    ).value = "";
+
+
+    selectedRating = 0;
+
+
+    document
+        .querySelectorAll(
+            "#starsPicker button"
+        )
+        .forEach(
+            function(star){
+
+                star.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+    renderReviews();
+
+    updateReviewStats();
+
+    renderProfile();
+
+    addNotification(
+        "Отзыв отправлен",
+        "Новый отзыв находится на проверке."
+    );
+
+    showToast(
+        "✓ Отзыв отправлен на проверку"
+    );
+
+}
+
+function setReviewFilter(
+    filter,
+    button
+){
+
+    reviewFilter =
+        filter;
+
+
+    document
+        .querySelectorAll(
+            "#reviews .filter"
+        )
+        .forEach(
+            function(btn){
+
+                btn.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    renderReviews();
+
+}
+
+function renderReviews(){
+
+    const list =
+        document.getElementById(
+            "reviewList"
+        );
+
+
+    const allReviews =
+        getJSON(
+            "stormReviews",
+            []
+        );
+
+
+    list.innerHTML = "";
+
+
+    const reviews =
+        allReviews.filter(
+            function(review){
+
+                const ratingMatches =
+                    reviewFilter === "all"
+                    ||
+                    Number(
+                        review.rating
+                    ) ===
+                    Number(
+                        reviewFilter
+                    );
+
+                return (
+                    ratingMatches &&
+                    review.approved === true
+                );
+
+            }
+        );
+
+
+    if(
+        reviews.length === 0
+    ){
+
+        list.innerHTML =
+            `
+            <div class="review-card">
+                Пока нет опубликованных отзывов
+                для этого фильтра.
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    reviews.forEach(
+        function(review){
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+            card.className =
+                "review-card";
+
+
+            let stars = "";
+
+
+            for(
+                let i = 1;
+                i <= 5;
+                i++
+            ){
+
+                stars +=
+                    i <=
+                    Number(
+                        review.rating
+                    )
+                    ? "★"
+                    : "☆";
+
+            }
+
+
+            const initial =
+                escapeHtml(
+                    review.name
+                        .charAt(0)
+                        .toUpperCase()
+                );
+
+
+            card.innerHTML = `
+
+                <div class="rating-stars">
+                    ${stars}
+                </div>
+
+                <p>
+                    ${escapeHtml(
+                        review.text
+                    )}
+                </p>
+
+                <div class="review-user">
+
+                    <div class="avatar">
+                        ${initial}
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            ${escapeHtml(
+                                review.name
+                            )}
+                        </strong>
+
+                        <small
+                            style="
+                                display:block;
+                                margin-top:2px;
+                                color:var(--muted2);
+                            ">
+                            ${escapeHtml(
+                                review.date
+                            )}
+                        </small>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            list.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+function updateReviewStats(){
+
+    const reviews =
+        getJSON(
+            "stormReviews",
+            []
+        ).filter(
+            review =>
+                review.approved === true
+        );
+
+
+    const average =
+        reviews.length
+        ? reviews.reduce(
+            function(sum,review){
+
+                return sum +
+                    Number(
+                        review.rating
+                    );
+
+            },
+            0
+        )
+        /
+        reviews.length
+        : 0;
+
+
+    document.getElementById(
+        "averageRating"
+    ).textContent =
+        average.toFixed(1);
+
+
+    document.getElementById(
+        "reviewCount"
+    ).textContent =
+        reviews.length +
+        (
+            reviews.length === 1
+            ? " отзыв"
+            : " отзывов"
+        );
+
+
+    for(
+        let rating = 3;
+        rating <= 5;
+        rating++
+    ){
+
+        const amount =
+            reviews.filter(
+                review =>
+                    Number(
+                        review.rating
+                    ) ===
+                    rating
+            ).length;
+
+
+        const percentage =
+            reviews.length
+            ? amount /
+              reviews.length *
+              100
+            : 0;
+
+
+        document.getElementById(
+            "bar" + rating
+        ).style.width =
+            percentage +
+            "%";
+
+
+        document.getElementById(
+            "count" + rating
+        ).textContent =
+            amount;
+
+    }
+
+}
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+function toggleFaq(
+    button
+){
+
+    button
+        .parentElement
+        .classList
+        .toggle(
+            "active"
+        );
+
+}
+
+
+/* =========================================================
+   ORDER STATUS
+========================================================= */
+
+function checkOrder(){
+
+    const input =
+        document.getElementById(
+            "orderCode"
+        );
+
+    const result =
+        document.getElementById(
+            "statusResult"
+        );
+
+    const code =
+        input.value
+            .trim()
+            .toUpperCase();
+
+
+    result.className =
+        "status-result show";
+
+
+    if(
+        !/^SV\d{4}$/.test(
+            code
+        )
+    ){
+
+        result.innerHTML =
+            `
+            <strong class="status-error">
+                ✕ Неверный код
+            </strong>
+
+            <br>
+
+            Пример:
+            SV4821
+            `;
+
+        return;
+
+    }
+
+
+    const orders =
+        getJSON(
+            "stormOrders",
+            []
+        );
+
+
+    const order =
+        orders.find(
+            item =>
+                item.code === code
+        );
+
+
+    if(
+        order
+    ){
+
+        result.innerHTML =
+            `
+            <strong class="status-ok">
+                ✓ Заказ найден
+            </strong>
+
+            <br>
+
+            ${escapeHtml(
+                order.products
+            )}
+
+            <br>
+
+            ${Number(
+                order.total
+            ).toFixed(0)}
+            грн ·
+            ${escapeHtml(
+                order.status
+            )}
+            `;
+
+    }else{
+
+        result.innerHTML =
+            `
+            <strong>
+                ⏳ Заказ не найден
+            </strong>
+
+            <br>
+
+            Проверь код заказа
+            или напиши в Telegram.
+            `;
+
+    }
+
+}
+
+
+/* =========================================================
+   DISCORD
+========================================================= */
+
+function copyDiscord(){
+
+    const username =
+        "fluger_228";
+
+
+    if(
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+    ){
+
+        navigator.clipboard
+            .writeText(
+                username
+            )
+            .then(
+                function(){
+
+                    showToast(
+                        "Discord скопирован"
+                    );
+
+                }
+            )
+            .catch(
+                function(){
+
+                    showToast(
+                        "Discord: " +
+                        username
+                    );
+
+                }
+            );
+
+    }else{
+
+        showToast(
+            "Discord: " +
+            username
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   RAIN + SOUND + EFFECTS
+========================================================= */
+
+let rainEnabled = false;
+let soundEnabled = false;
+let audioContext = null;
+
+let effects =
+    getJSON(
+        "stormEffects",
+        {
+            glow:true,
+            particles:true,
+            rain:false,
+            aurora:true,
+            cursor:true,
+            sound:false
+        }
+    );
+
+
+function applyEffects(){
+
+    const bg =
+        document.querySelector(
+            ".bg"
+        );
+
+    const particlesCanvas =
+        document.getElementById(
+            "particles"
+        );
+
+    const cursorGlow =
+        document.getElementById(
+            "cursorGlow"
+        );
+
+    bg.style.display =
+        effects.aurora
+        ? "block"
+        : "none";
+
+    particlesCanvas.style.display =
+        effects.particles
+        ? "block"
+        : "none";
+
+    cursorGlow.style.display =
+        effects.cursor
+        ? "block"
+        : "none";
+
+
+    if(
+        effects.glow
+    ){
+
+        document.body.style.boxShadow =
+            "inset 0 0 0 transparent";
+
+    }
+
+
+    rainEnabled =
+        !!effects.rain;
+
+
+    soundEnabled =
+        !!effects.sound;
+
+
+    document
+        .getElementById(
+            "rain"
+        )
+        .classList
+        .toggle(
+            "active",
+            rainEnabled
+        );
+
+
+    document.getElementById(
+        "soundButton"
+    ).textContent =
+        soundEnabled
+        ? "🔊"
+        : "🔇";
+
+
+    const map = {
+
+        glow:"effectGlow",
+        particles:"effectParticles",
+        rain:"effectRain",
+        aurora:"effectAurora",
+        cursor:"effectCursor",
+        sound:"effectSound"
+
+    };
+
+
+    Object.keys(map)
+        .forEach(
+            function(key){
+
+                const element =
+                    document.getElementById(
+                        map[key]
+                    );
+
+                if(
+                    element
+                ){
+
+                    element.classList.toggle(
+                        "on",
+                        !!effects[key]
+                    );
+
+                }
+
+            }
+        );
+
+}
+
+function toggleEffect(
+    type
+){
+
+    effects[type] =
+        !effects[type];
+
+
+    saveJSON(
+        "stormEffects",
+        effects
+    );
+
+
+    if(
+        type === "sound"
+    ){
+
+        soundEnabled =
+            effects.sound;
+
+        document.getElementById(
+            "soundButton"
+        ).textContent =
+            soundEnabled
+            ? "🔊"
+            : "🔇";
+
+        if(
+            soundEnabled
+            &&
+            !audioContext
+        ){
+
+            try{
+
+                audioContext =
+                    new (
+                        window.AudioContext ||
+                        window.webkitAudioContext
+                    )();
+
+            }catch{
+
+                soundEnabled = false;
+
+                effects.sound =
+                    false;
+
+            }
+
+        }
+
+        if(
+            soundEnabled
+        ){
+
+            playClick();
+
+        }
+
+    }
+
+
+    applyEffects();
+
+}
+
+function toggleRain(){
+
+    toggleEffect(
+        "rain"
+    );
+
+}
+
+function toggleSound(){
+
+    toggleEffect(
+        "sound"
+    );
+
+}
+
+function playClick(){
+
+    if(
+        !soundEnabled
+        ||
+        !audioContext
+    ){
+        return;
+    }
+
+
+    const oscillator =
+        audioContext.createOscillator();
+
+    const gain =
+        audioContext.createGain();
+
+
+    oscillator.frequency.value =
+        580;
+
+    oscillator.type =
+        "sine";
+
+    gain.gain.value =
+        .025;
+
+
+    oscillator.connect(
+        gain
+    );
+
+    gain.connect(
+        audioContext.destination
+    );
+
+
+    oscillator.start();
+
+    oscillator.stop(
+        audioContext.currentTime +
+        .05
+    );
+
+}
+
+function createRain(){
+
+    const rain =
+        document.getElementById(
+            "rain"
+        );
+
+
+    rain.innerHTML = "";
+
+
+    for(
+        let i = 0;
+        i < 70;
+        i++
+    ){
+
+        const line =
+            document.createElement(
+                "div"
+            );
+
+        line.className =
+            "rain-line";
+
+
+        line.style.left =
+            Math.random() *
+            100 +
+            "%";
+
+
+        line.style.animationDuration =
+            1.4 +
+            Math.random() *
+            1.4 +
+            "s";
+
+
+        line.style.animationDelay =
+            Math.random() *
+            2 +
+            "s";
+
+
+        rain.appendChild(
+            line
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CURSOR GLOW
+========================================================= */
+
+document.addEventListener(
+    "mousemove",
+    function(event){
+
+        const glow =
+            document.getElementById(
+                "cursorGlow"
+            );
+
+
+        glow.style.left =
+            event.clientX +
+            "px";
+
+
+        glow.style.top =
+            event.clientY +
+            "px";
+
+    }
+);
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+const canvas =
+    document.getElementById(
+        "particles"
+    );
+
+const ctx =
+    canvas.getContext(
+        "2d"
+    );
+
+let particles = [];
+
+function resizeCanvas(){
+
+    canvas.width =
+        window.innerWidth;
+
+    canvas.height =
+        window.innerHeight;
+
+}
+
+function createParticles(){
+
+    particles = [];
+
+
+    const amount =
+        Math.min(
+            65,
+            Math.floor(
+                window.innerWidth /
+                22
+            )
+        );
+
+
+    for(
+        let i = 0;
+        i < amount;
+        i++
+    ){
+
+        particles.push({
+
+            x:
+                Math.random() *
+                canvas.width,
+
+            y:
+                Math.random() *
+                canvas.height,
+
+            size:
+                Math.random() *
+                1.5 +
+                .5,
+
+            speed:
+                Math.random() *
+                .43 +
+                .08,
+
+            alpha:
+                Math.random() *
+                .55 +
+                .15
+
+        });
+
+    }
+
+}
+
+function animateParticles(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    if(
+        !effects.particles
+    ){
+
+        requestAnimationFrame(
+            animateParticles
+        );
+
+        return;
+
+    }
+
+
+    particles.forEach(
+        function(p){
+
+            p.y -=
+                p.speed;
+
+
+            if(
+                p.y < -10
+            ){
+
+                p.y =
+                    canvas.height +
+                    10;
+
+            }
+
+
+            ctx.globalAlpha =
+                p.alpha;
+
+
+            ctx.fillStyle =
+                "#b58cff";
+
+
+            ctx.beginPath();
+
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.size,
+                0,
+                Math.PI *
+                2
+            );
+
+
+            ctx.fill();
+
+        }
+    );
+
+
+    requestAnimationFrame(
+        animateParticles
+    );
+
+}
+
+window.addEventListener(
+    "resize",
+    function(){
+
+        resizeCanvas();
+
+        createParticles();
+
+    }
+);
+
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+function openSettings(){
+
+    applyEffects();
+
+    document
+        .getElementById(
+            "settingsModal"
+        )
+        .classList
+        .add("show");
+
+}
+
+function closeSettings(){
+
+    document
+        .getElementById(
+            "settingsModal"
+        )
+        .classList
+        .remove("show");
+
+}
+
+
+/* =========================================================
+   MULTILINGUAL
+========================================================= */
+
+const LANGUAGES = {
+
+    ru:{
+        shop:"Магазин",
+        favorites:"❤️ Избранное",
+        reviews:"⭐ Отзывы",
+        status:"Статус",
+        support:"Поддержка",
+        online:"STORM VISUALS ONLINE",
+        heroTitle:"Visuals made different.",
+        heroDesc:"Pulse Visuals и Really Visuals в одном магазине. Выбирай, добавляй в корзину и оформляй заказ.",
+        openStore:"Открыть магазин",
+        readReviews:"Читать отзывы"
+    },
+
+    ua:{
+        shop:"Магазин",
+        favorites:"❤️ Обране",
+        reviews:"⭐ Відгуки",
+        status:"Статус",
+        support:"Підтримка",
+        online:"STORM VISUALS ONLINE",
+        heroTitle:"Візуали, які відрізняються.",
+        heroDesc:"Pulse Visuals і Really Visuals в одному магазині. Обирай, додавай у кошик та оформлюй замовлення.",
+        openStore:"Відкрити магазин",
+        readReviews:"Читати відгуки"
+    },
+
+    en:{
+        shop:"Store",
+        favorites:"❤️ Favorites",
+        reviews:"⭐ Reviews",
+        status:"Status",
+        support:"Support",
+        online:"STORM VISUALS ONLINE",
+        heroTitle:"Visuals made different.",
+        heroDesc:"Pulse Visuals and Really Visuals in one store. Choose, add to cart and place an order.",
+        openStore:"Open store",
+        readReviews:"Read reviews"
+    }
+
+};
+
+let currentLanguage =
+    localStorage.getItem(
+        "stormLanguage"
+    )
+    ||
+    "ru";
+
+
+function setLanguage(
+    language
+){
+
+    if(
+        !LANGUAGES[language]
+    ){
+        return;
+    }
+
+
+    currentLanguage =
+        language;
+
+
+    localStorage.setItem(
+        "stormLanguage",
+        language
+    );
+
+
+    const dictionary =
+        LANGUAGES[
+            language
+        ];
+
+
+    document
+        .querySelectorAll(
+            "[data-i18n]"
+        )
+        .forEach(
+            function(element){
+
+                const key =
+                    element.dataset.i18n;
+
+                if(
+                    dictionary[key]
+                ){
+
+                    element.textContent =
+                        dictionary[key];
+
+                }
+
+            }
+        );
+
+
+    ["RU","UA","EN"]
+        .forEach(
+            function(code){
+
+                document
+                    .getElementById(
+                        "lang" +
+                        code
+                    )
+                    .classList.toggle(
+                        "active",
+                        code.toLowerCase() ===
+                        language
+                    );
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+const saleEnd =
+    Date.now() +
+    2 *
+    24 *
+    60 *
+    60 *
+    1000;
+
+
+function updateTimer(){
+
+    let diff =
+        saleEnd -
+        Date.now();
+
+
+    if(
+        diff < 0
+    ){
+
+        diff = 0;
+
+    }
+
+
+    const days =
+        Math.floor(
+            diff /
+            86400000
+        );
+
+
+    const hours =
+        Math.floor(
+            diff %
+            86400000 /
+            3600000
+        );
+
+
+    const minutes =
+        Math.floor(
+            diff %
+            3600000 /
+            60000
+        );
+
+
+    const seconds =
+        Math.floor(
+            diff %
+            60000 /
+            1000
+        );
+
+
+    document.getElementById(
+        "days"
+    ).textContent =
+        String(
+            days
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    document.getElementById(
+        "hours"
+    ).textContent =
+        String(
+            hours
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    document.getElementById(
+        "minutes"
+    ).textContent =
+        String(
+            minutes
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    document.getElementById(
+        "seconds"
+    ).textContent =
+        String(
+            seconds
+        ).padStart(
+            2,
+            "0"
+        );
+
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+function startLoader(){
+
+    let progress = 0;
+
+    const fill =
+        document.getElementById(
+            "loaderFill"
+        );
+
+    const label =
+        document.getElementById(
+            "loaderLabel"
+        );
+
+
+    const timer =
+        setInterval(
+            function(){
+
+                progress += 10;
+
+
+                fill.style.width =
+                    progress +
+                    "%";
+
+
+                label.textContent =
+                    progress < 100
+                    ? "LOADING... " +
+                      progress +
+                      "%"
+                    : "✓ Ready";
+
+
+                if(
+                    progress >= 100
+                ){
+
+                    clearInterval(
+                        timer
+                    );
+
+
+                    setTimeout(
+                        function(){
+
+                            document
+                                .getElementById(
+                                    "loader"
+                                )
+                                .classList
+                                .add(
+                                    "hide"
+                                );
+
+                        },
+                        300
+                    );
+
+                }
+
+            },
+            75
+        );
+
+}
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+const revealObserver =
+    new IntersectionObserver(
+        function(entries){
+
+            entries.forEach(
+                function(entry){
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        entry.target
+                            .classList
+                            .add(
+                                "visible"
+                            );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold:.08
+        }
+    );
+
+
+document
+    .querySelectorAll(
+        ".reveal"
+    )
+    .forEach(
+        function(element){
+
+            revealObserver.observe(
+                element
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key === "Escape"
+        ){
+
+            closeCart();
+            closeProfile();
+            closeNotifications();
+            closeSettings();
+            closeProduct();
+            closeCheckout();
+            closeOrder();
+            closePreview();
+
+        }
+
+        if(
+            event.key === "ArrowLeft"
+            &&
+            document
+                .getElementById(
+                    "previewModal"
+                )
+                .classList
+                .contains(
+                    "show"
+                )
+        ){
+
+            changePreview(-1);
+
+        }
+
+        if(
+            event.key === "ArrowRight"
+            &&
+            document
+                .getElementById(
+                    "previewModal"
+                )
+                .classList
+                .contains(
+                    "show"
+                )
+        ){
+
+            changePreview(1);
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   START
+========================================================= */
+
+createRain();
+
+resizeCanvas();
+
+createParticles();
+
+animateParticles();
+
+setupStars();
+
+setupPreviewGalleries();
+
+updateTimer();
+
+setInterval(
+    updateTimer,
+    1000
+);
+
+updateCart();
+
+syncFavoriteButtons();
+
+renderFavorites();
+
+renderProfile();
+
+renderNotifications();
+
+renderReviews();
+
+updateReviewStats();
+
+setLanguage(
+    currentLanguage
+);
+
+applyEffects();
+
+startLoader();
+
+</script>
+
+</body>
+</html>
